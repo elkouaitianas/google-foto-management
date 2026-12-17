@@ -1,0 +1,34 @@
+# Build
+build/
+.gradle/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+captures/
+.cxx/
+
+# Chiavi
+*.jks
+*.keystore
+keystore.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Foto e video: mai nel repository
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.heif
+*.gif
+*.mp4
+*.mov
+*.mkv
+*.3gp
+*.avi

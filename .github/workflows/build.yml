@@ -1,0 +1,70 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Test e build
+        run: gradle testDebugUnitTest assembleDebug
+
+      - name: Verifica permessi dell'APK compilato
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          if [ ! -f "$APK" ]; then echo "APK non trovato: $APK"; exit 1; fi
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$SDK" ]; then echo "ANDROID_HOME non impostato"; exit 1; fi
+          AAPT2="$(ls -d "$SDK"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -z "$AAPT2" ] || [ ! -x "$AAPT2" ]; then echo "aapt2 non trovato in $SDK/build-tools"; exit 1; fi
+          echo "Uso $AAPT2"
+          OUT="$("$AAPT2" dump permissions "$APK")"
+          echo "$OUT"
+          if [ -z "$OUT" ]; then echo "aapt2 non ha stampato nulla"; exit 1; fi
+          # Controllo di coerenza: i tre permessi attesi devono comparire.
+          for P in READ_MEDIA_IMAGES READ_MEDIA_VIDEO READ_MEDIA_VISUAL_USER_SELECTED; do
+            if ! grep -q "android.permission.$P" <<< "$OUT"; then echo "Manca il permesso atteso $P"; exit 1; fi
+          done
+          if grep -E "android\.permission\.(INTERNET|MANAGE_MEDIA|MANAGE_EXTERNAL_STORAGE)" <<< "$OUT"; then
+            echo "Permesso vietato presente nell'APK"; exit 1
+          fi
+          echo "Permessi OK"
+
+      - name: Verifica assenza di eliminazione definitiva nei sorgenti
+        run: |
+          set +e
+          # LogStore.kt cancella solo il proprio file interno, quindi e' escluso dal controllo.
+          grep -rnE "createDeleteRequest|\.delete\(|DATE_EXPIRES|ACTION_DELETE" app/src/main --include='*.kt' --exclude=LogStore.kt
+          RC=$?
+          set -e
+          if [ "$RC" -eq 0 ]; then echo "Trovata una chiamata di eliminazione definitiva"; exit 1; fi
+          if [ "$RC" -ne 1 ]; then echo "grep fallito (codice $RC)"; exit 1; fi
+          echo "Nessuna eliminazione definitiva nei sorgenti"
+
+      - name: Carica APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: foto-pulizia-prova
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

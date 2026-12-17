@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Foto Pulizia - Prova</string>
+
+    <string name="instructions">Questa è solo una PROVA. Usa soltanto 6 file di prova (5 foto e 1 video) che puoi perdere.\n\nQuando Android chiede l\'accesso, scegli «Seleziona foto e video» e spunta solo quei 6 file. Poi seleziona qui sotto al massimo 6 file e scegli un\'azione. Dopo ogni azione l\'app controlla lo stato reale dei file e lo scrive nel registro.\n\nQuesta app non elimina mai nulla in modo definitivo.</string>
+
+    <string name="access_none">Accesso ai file: nessuno. Premi «Concedi accesso» e, quando Android lo chiede, scegli «Seleziona foto e video» (accesso parziale) con solo i 6 file di prova.</string>
+    <string name="access_partial">Accesso parziale (scelta consigliata): l\'app vede solo le foto e i video che hai selezionato.</string>
+    <string name="access_full">Accesso completo: l\'app vede tutte le foto e i video. Per la prova è meglio limitarlo ai soli 6 file: apri le impostazioni dell\'app e scegli accesso parziale.</string>
+    <string name="btn_grant">Concedi accesso</string>
+    <string name="btn_change_selection">Cambia foto consentite</string>
+    <string name="btn_settings">Apri impostazioni dell\'app</string>
+
+    <string name="counter">Selezionati: %1$d di %2$d · %3$s</string>
+    <string name="list_empty">Nessun file visibile. Concedi l\'accesso e scegli i file di prova.</string>
+    <string name="limit_reached">Puoi selezionare al massimo %1$d file alla volta.</string>
+
+    <string name="btn_trash">Sposta nel cestino</string>
+    <string name="btn_restore">Ripristina dal cestino (%1$d)</string>
+    <string name="btn_album">Sposta nell\'album Da eliminare</string>
+    <string name="btn_back">Riporta al posto originale (%1$d)</string>
+    <string name="btn_share">Condividi registro</string>
+    <string name="cancel">Annulla</string>
+
+    <string name="op_trash">Sposta nel cestino</string>
+    <string name="op_restore">Ripristina dal cestino</string>
+    <string name="op_album">Sposta nell\'album Da eliminare</string>
+    <string name="op_back">Riporta al posto originale</string>
+
+    <string name="confirm_trash_message">Stai per spostare nel cestino di sistema %1$d file. Android mostrerà un\'ulteriore conferma. Potrai ripristinarli.\n\n%2$s</string>
+    <string name="confirm_restore_message">Stai per ripristinare dal cestino %1$d file spostati da questa app.\n\n%2$s</string>
+    <string name="confirm_album_message">Stai per spostare %1$d file nella cartella DCIM/Da eliminare. Android mostrerà un\'ulteriore conferma. Potrai riportarli al posto originale.\n\n%2$s</string>
+    <string name="confirm_back_message">Stai per riportare %1$d file al percorso originale.\n\n%2$s</string>
+    <string name="confirm_yes">Continua</string>
+
+    <string name="outcome_none">Nessuna operazione eseguita finora.</string>
+    <string name="outcome_header">Esito verificato (%1$s): %2$d confermati, %3$d da controllare, %4$d annullati, %5$d errori.</string>
+    <string name="outcome_item">• %1$s: %2$s</string>
+    <string name="outcome_no_pending">Risposta del sistema ricevuta ma nessuna operazione in sospeso: niente da registrare.</string>
+    <string name="outcome_all_missing">Nessun file leggibile dall\'app: operazione non avviata.</string>
+    <string name="outcome_log_failed">Non sono riuscito a registrare l\'esito (%1$s). Controlla i file nella galleria e fermati qui.</string>
+    <string name="cannot_move">Posso spostare solo file delle cartelle DCIM, Pictures o Movies che non sono già nell\'album.</string>
+    <string name="outcome_preparing">Operazione in corso. Se compare una finestra di Android, rispondi lì.</string>
+
+    <string name="state_trashed">nel cestino</string>
+    <string name="state_visible">visibile, percorso %1$s</string>
+    <string name="state_missing">non leggibile dall\'app</string>
+
+    <string name="note_verified">verificato: %1$s</string>
+    <string name="note_failed">non riuscito; stato attuale: %1$s</string>
+    <string name="note_unverified">probabilmente riuscito, ma l\'app non riesce più a leggere il file: controlla nella galleria</string>
+    <string name="note_interrupted">operazione interrotta senza risposta dal sistema</string>
+    <string name="note_renamed">rinominato dal sistema in %1$s</string>
+    <string name="note_update_failed">aggiornamento fallito: %1$s</string>
+    <string name="note_no_target">percorso di destinazione sconosciuto</string>
+    <string name="note_cancelled">annullato dall\'utente, nulla modificato dall\'app; stato attuale: %1$s</string>
+    <string name="note_missing_before">file non leggibile dall\'app, saltato</string>
+    <string name="note_launch_failed">impossibile aprire la finestra di Android: %1$s</string>
+
+    <string name="log_empty">Il registro è ancora vuoto.</string>
+    <string name="share_title">Condividi registro</string>
+    <string name="share_subject">Registro Foto Pulizia - Prova</string>
+    <string name="no_share_app">Nessuna app disponibile per condividere il testo.</string>
+</resources>
